@@ -1,4 +1,5 @@
 import uuid
+from typing import Optional
 
 from fastapi import APIRouter, Depends, HTTPException, status, Query
 from sqlalchemy.orm import Session
@@ -13,9 +14,9 @@ router = APIRouter(prefix="/tasks", tags=["tasks"])
 
 @router.get("", response_model=list[TaskOut])
 def list_tasks(
-    project_id: uuid.UUID | None = None,
-    status_filter: str | None = Query(default=None, alias="status"),
-    q: str | None = Query(default=None, description="free-text search over title/description"),
+    project_id: Optional[uuid.UUID] = None,
+    status_filter: Optional[str] = Query(default=None, alias="status"),
+    q: Optional[str] = Query(default=None, description="free-text search over title/description"),
     ctx: Context = Depends(get_context),
     db: Session = Depends(get_db),
 ):

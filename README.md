@@ -8,7 +8,7 @@ See [`DESIGN.md`](./DESIGN.md) for the write-up on schema/isolation/identity des
 
 ## Quick start (under 10 minutes)
 
-You'll need: Docker, Python 3.11+, Node 18+.
+You'll need: Docker, Python 3.9+, Node 18+.
 
 ### 1. Start Postgres
 

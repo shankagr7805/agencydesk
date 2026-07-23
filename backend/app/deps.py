@@ -1,5 +1,6 @@
 import uuid
 from dataclasses import dataclass
+from typing import Optional
 
 from fastapi import Depends, HTTPException, Header, status
 from sqlalchemy import text
@@ -14,13 +15,13 @@ class Context:
     user_id: uuid.UUID
     context_type: str          # "staff" | "client"
     role: str                  # agency_admin | agency_member | client_user
-    agency_id: uuid.UUID | None
-    membership_id: uuid.UUID | None
-    client_id: uuid.UUID | None
+    agency_id: Optional[uuid.UUID]
+    membership_id: Optional[uuid.UUID]
+    client_id: Optional[uuid.UUID]
 
 
 def get_context(
-    authorization: str | None = Header(default=None),
+    authorization: Optional[str] = Header(default=None),
     db: Session = Depends(get_db),
 ) -> Context:
     if not authorization or not authorization.startswith("Bearer "):

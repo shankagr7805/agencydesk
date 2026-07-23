@@ -1,5 +1,6 @@
 import uuid
 from datetime import datetime, timedelta, timezone
+from typing import Optional
 
 import bcrypt
 import jwt
@@ -18,9 +19,9 @@ def verify_password(password: str, password_hash: str) -> bool:
         return False
 
 
-def create_access_token(*, user_id: uuid.UUID, context_type: str, agency_id: uuid.UUID | None,
-                         role: str, membership_id: uuid.UUID | None = None,
-                         client_id: uuid.UUID | None = None) -> str:
+def create_access_token(*, user_id: uuid.UUID, context_type: str, agency_id: Optional[uuid.UUID],
+                         role: str, membership_id: Optional[uuid.UUID] = None,
+                         client_id: Optional[uuid.UUID] = None) -> str:
     """context_type is 'staff' or 'client'. The token pins down exactly one
     tenant context -- a user with two agency relationships gets two
     different tokens for two different sessions, never a token that spans
